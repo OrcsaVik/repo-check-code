@@ -1,0 +1,9 @@
+# Flask and extensions
+Flask>=3.0.0,<4.0.0
+Flask-CORS>=4.0.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# Image processing (optional, for thumbnails)
+Pillow>=10.0.0

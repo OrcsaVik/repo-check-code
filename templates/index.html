@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeX2PDF Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>TeX2PDF Converter</h1>
+            <p class="subtitle">将您的 TeX 文档转换为 PDF</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-card">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <p class="upload-text">拖拽 TeX 文件到此处，或点击选择文件</p>
+                    <p class="upload-hint">仅支持 .tex 文件，最大 10MB</p>
+                    <input type="file" id="fileInput" accept=".tex" hidden>
+                </div>
+
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <span class="file-name" id="fileName"></span>
+                    <button class="btn-remove" id="removeFile">×</button>
+                </div>
+
+                <div class="options-section">
+                    <h3>高级选项（可选）</h3>
+                    
+                    <div class="option-group">
+                        <label for="texRuns">编译次数</label>
+                        <select id="texRuns">
+                            <option value="1">1 次</option>
+                            <option value="2" selected>2 次</option>
+                            <option value="3">3 次</option>
+                            <option value="4">4 次</option>
+                            <option value="5">5 次</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="outputName">输出文件名（不含扩展名）</label>
+                        <input type="text" id="outputName" placeholder="留空则使用原文件名">
+                    </div>
+                </div>
+
+                <button class="btn-convert" id="convertBtn" disabled>
+                    开始转换
+                </button>
+
+                <div class="progress-container" id="progressContainer" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">正在转换...</p>
+                </div>
+
+                <div class="error-message" id="errorMessage" style="display: none;"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Flask + XeLaTeX</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
